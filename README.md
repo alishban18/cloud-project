@@ -1,45 +1,130 @@
-# Cloud Project - i210879 & i210783 Cloud-B
+# Cloud File Management System
 
-This is a full-stack cloud-based project featuring a frontend and backend, with integration to AWS services like S3 for file uploads, and a database (RDS or DynamoDB). This project is designed to demonstrate modern web application architecture and cloud-based deployment.
-
-## Table of Contents
-- [Project Overview](#project-overview)
-- [Tech Stack](#tech-stack)
-- [Setup Instructions](#setup-instructions)
-- [Usage](#usage)
-- [File Structure](#file-structure)
-- [License](#license)
+A full-stack cloud-based web application built with React and Node.js, integrating AWS services for file storage and database management. The project demonstrates cloud application development, REST API integration, authentication, and scalable storage architecture.
 
 ## Project Overview
 
-The project consists of two main parts:
-- **Frontend**: A React application where users can interact with the application, view data, and perform CRUD operations.
-- **Backend**: A Node.js (Express) backend that handles API requests, user authentication, and integrates with AWS services like S3 for file storage and RDS/DynamoDB for database management.
+The Cloud File Management System provides a web-based interface for users to interact with application data and manage files through cloud infrastructure.
 
-## Tech Stack
+The application consists of two main components:
 
-- **Frontend**: React, Axios, React Router
-- **Backend**: Node.js, Express, JWT Authentication
-- **Database**: PostgreSQL (RDS) or DynamoDB
-- **Cloud Storage**: AWS S3 for file uploads
-- **Version Control**: Git, GitHub
+- **Frontend:** A React-based interface for user interaction, data management, and file operations.
+- **Backend:** A Node.js and Express server that handles API requests, authentication, database operations, and AWS service integration.
 
-## Setup Instructions
+## Features
 
-Follow the steps below to get this project up and running locally.
+- User authentication using JSON Web Tokens (JWT).
+- RESTful API development with Node.js and Express.
+- File upload and storage using AWS S3.
+- Database integration for application data management.
+- CRUD operations through the React frontend.
+- Client-server communication using Axios.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, Axios, React Router |
+| Backend | Node.js, Express.js |
+| Authentication | JWT |
+| Database | PostgreSQL (AWS RDS) / DynamoDB |
+| Cloud Storage | AWS S3 |
+| Version Control | Git, GitHub |
+
+## Project Architecture
+
+The application follows a client-server architecture:
+
+1. Users interact with the React frontend.
+2. The frontend sends HTTP requests to the Express backend.
+3. The backend handles authentication and application logic.
+4. AWS S3 manages file storage.
+5. The database stores and retrieves application data.
+
+## Getting Started
 
 ### Prerequisites
-- Install **Node.js** and **npm** (Node Package Manager).
-- Install **PostgreSQL** (if using RDS locally) or configure DynamoDB for the backend.
-- Ensure you have an **AWS account** and access to **S3** and **RDS/DynamoDB**.
 
-### 1. Clone the repository
+- Node.js and npm
+- Git
+- AWS account with the required permissions
+- AWS S3 bucket
+- PostgreSQL or DynamoDB configuration
 
-### 2. Run
+### Installation
 
-- backend: node server.js
-- frontend: npm start
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/alishban18/cloud-project.git
-cd cloud-project
+git clone https://github.com/alishban18/cloud-file-management-system.git
+cd cloud-file-management-system
+```
+
+**2. Install backend dependencies**
+
+```bash
+cd backend
+npm install
+```
+
+**3. Configure environment variables**
+
+Create a `.env` file in the backend directory and configure the required values:
+
+```env
+PORT=5000
+JWT_SECRET=your_jwt_secret
+AWS_ACCESS_KEY_ID=your_access_key
+AWS_SECRET_ACCESS_KEY=your_secret_key
+AWS_REGION=your_aws_region
+AWS_S3_BUCKET=your_bucket_name
+DATABASE_URL=your_database_connection_string
+```
+
+Use only the variables required by your implementation. Never commit actual credentials or secrets to GitHub.
+
+**4. Start the backend**
+
+```bash
+node server.js
+```
+
+**5. Install and start the frontend**
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+## Project Structure
+
+```text
+cloud-file-management-system/
+├── frontend/
+│   ├── src/
+│   └── package.json
+├── backend/
+│   ├── server.js
+│   ├── routes/
+│   ├── controllers/
+│   └── package.json
+└── README.md
+```
+
+*The structure above is illustrative; adjust it to match the actual repository.*
+
+## Learning Outcomes
+
+- Full-stack web application development.
+- REST API design and integration.
+- Cloud storage integration using AWS S3.
+- Database connectivity and management.
+- Authentication and application security fundamentals.
+- Client-server architecture and cloud computing concepts.
+
+## License
+
+This project was developed as part of an academic cloud computing project.
